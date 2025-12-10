@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package geecachepb;
+option go_package = "/geecachepb";
+
+
+message Request {
+string group = 1;
+string key = 2;
+}
+
+message Response {
+bytes value = 1;
+}
+
+message PeerList {
+  repeated string peers = 1;
+}
+
+message PeersPayload {
+  string action = 1;
+  repeated  string peers = 2;
+  string source = 3;
+}
+
+service GroupCache {
+rpc Get(Request) returns (Response);
+}
